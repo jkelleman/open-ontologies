@@ -55,6 +55,12 @@ All notable changes to Open Ontologies are documented here.
   greater than `i32::MAX` as a process group, and the cast to `pid_t` gave a
   negative number. This could result in a pid that cannot exist being read as
   a live daemon.
+- **A failed tool call now carries `isError: true`.** All 124 tools return a
+  string, and the MCP library marks any string as a success, so a client was
+  told the call worked while the text said `{"error": ...}`. The server now sets
+  the flag on any result whose top-level `error` is a string. The text is
+  unchanged, and a check that ran and found problems is still a success.
+  Clients that branch on `isError` will start to take that branch.
 
 ## [2.2.0] - 2026-12-20
 
